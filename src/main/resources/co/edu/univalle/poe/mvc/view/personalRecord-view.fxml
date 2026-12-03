@@ -8,9 +8,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="211.0" prefWidth="320.0"
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="250.0" prefWidth="384.0"
       xmlns="http://javafx.com/javafx/21.0.6" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="co.edu.univalle.poe.mvc.controller.PersonalRecordController">
+      fx:controller="co.edu.univalle.poe.mvc.controller.RecordController">
    <children>
       <Label text="Nombre del Jugador" wrapText="true">
          <font>
@@ -20,7 +20,7 @@
             <Insets left="20.0" top="20.0" />
          </VBox.margin>
       </Label>
-      <TextField prefHeight="25.0" prefWidth="609.0" promptText="Ej. Javier">
+      <TextField fx:id="txtNombre" prefHeight="25.0" prefWidth="609.0" promptText="Ej. Javier">
          <font>
             <Font size="15.0" />
          </font>
@@ -36,7 +36,7 @@
             <Insets left="20.0" top="10.0" />
          </VBox.margin>
       </Label>
-      <TextField maxWidth="1.7976931348623157E308" prefHeight="31.0" prefWidth="504.0" promptText="Ej. 150">
+      <TextField fx:id="txtPuntaje" maxWidth="1.7976931348623157E308" prefHeight="31.0" prefWidth="504.0" promptText="Ej. 150">
          <font>
             <Font size="15.0" />
          </font>
@@ -44,17 +44,17 @@
             <Insets left="20.0" right="20.0" />
          </VBox.margin>
       </TextField>
-      <HBox prefHeight="75.0" prefWidth="305.0">
+      <HBox alignment="TOP_CENTER" prefHeight="65.0" prefWidth="384.0">
          <children>
-            <Button mnemonicParsing="false" text="Guardar">
+            <Button fx:id="btnGuardar" mnemonicParsing="false" onMouseClicked="#guardarDatosSerializado" text="Guardar">
                <font>
                   <Font name="System Bold" size="16.0" />
                </font>
                <HBox.margin>
-                  <Insets bottom="20.0" left="60.0" right="20.0" top="20.0" />
+                  <Insets bottom="20.0" right="20.0" top="20.0" />
                </HBox.margin>
             </Button>
-            <Button mnemonicParsing="false" prefHeight="35.0" prefWidth="82.0" text="Cargar">
+            <Button fx:id="cargar" mnemonicParsing="false" onMouseClicked="#cargarDatosDeSerializado" prefHeight="35.0" prefWidth="82.0" text="Cargar">
                <font>
                   <Font name="System Bold" size="16.0" />
                </font>
@@ -64,5 +64,10 @@
             </Button>
          </children>
       </HBox>
+      <Label fx:id="lblMensaje" alignment="CENTER" text="Mensaje" textAlignment="CENTER" visible="false" wrapText="true">
+         <VBox.margin>
+            <Insets bottom="40.0" left="100.0" />
+         </VBox.margin>
+      </Label>
    </children>
 </VBox>
